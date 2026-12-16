@@ -194,5 +194,4 @@ pandas, NumPy, Matplotlib, and Seaborn only.
 ---
 
 *Developed from graduate coursework in Python for Data Analytics and
-extended into a standalone case study. Portfolio structure inspired by
-[Karina Samsonova's data career writing](https://karina-datascientist.beehiiv.com/authors/karina-samsonova).*
+extended into a standalone case study.*

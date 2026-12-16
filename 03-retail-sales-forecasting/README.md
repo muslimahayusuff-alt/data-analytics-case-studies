@@ -119,4 +119,3 @@ python analysis.py
 
 ## Credits
 
-Portfolio structure and business-first framing informed by Karina Samsonova's data-career writing: https://karina-datascientist.beehiiv.com/authors/karina-samsonova

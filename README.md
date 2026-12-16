@@ -43,4 +43,4 @@ python analysis.py
 
 ## Credits
 
-Case-study structure informed by the portfolio guidance of [Karina Samsonova](https://karina-datascientist.beehiiv.com/authors/karina-samsonova). Datasets are standard teaching datasets (Superstore; HBAT from Hair et al.), documented in each case study.
+Datasets are standard teaching datasets (Superstore; HBAT from Hair et al.), documented in each case study.

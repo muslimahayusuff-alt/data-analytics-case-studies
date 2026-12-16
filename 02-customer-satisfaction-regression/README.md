@@ -103,4 +103,4 @@ Cross-validation (repeated 5-fold, 20 repeats, fixed candidate sets): 1 driver R
 
 ---
 
-*Developed from graduate coursework in applied regression, rebuilt as a standalone business case study. Portfolio structure inspired by [Karina Samsonova's data-analytics writing](https://karina-datascientist.beehiiv.com/authors/karina-samsonova).*
+*Developed from graduate coursework in applied regression, rebuilt as a standalone business case study.*
