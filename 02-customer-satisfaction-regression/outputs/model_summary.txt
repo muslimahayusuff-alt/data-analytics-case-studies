@@ -1,0 +1,105 @@
+========================================================================
+WHAT DRIVES CUSTOMER SATISFACTION?  (HBAT best-subset regression)
+========================================================================
+
+Data: HBAT.csv  shape=(100, 24)  missing cells=0
+Outcome X19 satisfaction: mean=6.92 sd=1.19 min=4.7 max=9.9 (0-10 scale)
+
+Candidate drivers (0-10 performance perceptions), by mean rating:
+    X7 E-commerce / website     mean=3.67  sd=0.70  r with satisfaction=+0.283
+   X18 Delivery speed           mean=3.89  sd=0.73  r with satisfaction=+0.577
+   X10 Advertising              mean=4.01  sd=1.13  r with satisfaction=+0.305
+   X16 Ordering & billing       mean=4.28  sd=0.93  r with satisfaction=+0.522
+   X17 Price flexibility        mean=4.61  sd=1.21  r with satisfaction=+0.056
+   X12 Salesforce image         mean=5.12  sd=1.07  r with satisfaction=+0.500
+   X15 New products             mean=5.15  sd=1.49  r with satisfaction=+0.071
+    X8 Technical support        mean=5.36  sd=1.53  r with satisfaction=+0.113
+    X9 Complaint resolution     mean=5.44  sd=1.21  r with satisfaction=+0.603
+   X11 Product line             mean=5.80  sd=1.32  r with satisfaction=+0.551
+   X14 Warranty & claims        mean=6.04  sd=0.82  r with satisfaction=+0.178
+   X13 Competitive pricing      mean=6.97  sd=1.55  r with satisfaction=-0.208
+    X6 Product quality          mean=7.81  sd=1.40  r with satisfaction=+0.486
+
+Strongest correlations among candidate drivers:
+  X9 Complaint resolution  <->  X18 Delivery speed:  r = +0.865
+  X8 Technical support  <->  X14 Warranty & claims:  r = +0.797
+  X7 E-commerce / website  <->  X12 Salesforce image:  r = +0.792
+  X9 Complaint resolution  <->  X16 Ordering & billing:  r = +0.757
+  X16 Ordering & billing  <->  X18 Delivery speed:  r = +0.751
+
+Exhaustive best-subset search: 8,191 subsets fitted.
+
+Best model at each size (by adjusted R2):
+  size= 1  adjR2=0.3574  BIC=-1.9  ['X9']
+  size= 2  adjR2=0.5808  BIC=-41.1  ['X11', 'X12']
+  size= 3  adjR2=0.7448  BIC=-87.2  ['X6', 'X9', 'X12']
+  size= 4  adjR2=0.7630  BIC=-91.0  ['X6', 'X7', 'X9', 'X12']
+  size= 5  adjR2=0.7797  BIC=-94.7  ['X6', 'X7', 'X9', 'X11', 'X12']
+  size= 6  adjR2=0.7842  BIC=-93.3  ['X6', 'X7', 'X9', 'X11', 'X12', 'X16']
+  size= 7  adjR2=0.7839  BIC=-89.6  ['X6', 'X7', 'X9', 'X11', 'X12', 'X16', 'X17']
+  size= 8  adjR2=0.7835  BIC=-85.9  ['X6', 'X7', 'X9', 'X11', 'X12', 'X13', 'X16', 'X17']
+  size= 9  adjR2=0.7822  BIC=-81.8  ['X6', 'X7', 'X9', 'X11', 'X12', 'X13', 'X14', 'X16', 'X17']
+  size=10  adjR2=0.7805  BIC=-77.6  ['X6', 'X7', 'X8', 'X9', 'X11', 'X12', 'X13', 'X14', 'X16', 'X17']
+  size=11  adjR2=0.7787  BIC=-73.3  ['X6', 'X7', 'X8', 'X9', 'X10', 'X11', 'X12', 'X13', 'X14', 'X16', 'X17']
+  size=12  adjR2=0.7768  BIC=-68.9  ['X6', 'X7', 'X8', 'X9', 'X10', 'X11', 'X12', 'X13', 'X14', 'X16', 'X17', 'X18']
+  size=13  adjR2=0.7742  BIC=-64.3  ['X6', 'X7', 'X8', 'X9', 'X10', 'X11', 'X12', 'X13', 'X14', 'X15', 'X16', 'X17', 'X18']
+
+Best adjusted R2 overall: size=6 adjR2=0.7842 BIC=-93.3 ['X6', 'X7', 'X9', 'X11', 'X12', 'X16']
+Best BIC overall:         size=5 adjR2=0.7797 BIC=-94.7 ['X6', 'X7', 'X9', 'X11', 'X12']
+Full 13-driver model:     adjR2=0.7742 BIC=-64.3 R2=0.8039
+
+Headline model (BIC-selected, 5 drivers): R2=0.7908 adjR2=0.7797 residual SE=0.559 BIC=-94.7
+term                               b      SE       t        p   std b   mean
+Intercept                     -1.151   0.500   -2.30    0.023       -      -
+X6 Product quality             0.369   0.047    7.82   <0.001   0.432   7.81
+X7 E-commerce / website       -0.417   0.132   -3.16    0.002  -0.245   3.67
+X9 Complaint resolution        0.319   0.061    5.26   <0.001   0.323   5.44
+X11 Product line               0.174   0.061    2.86    0.005   0.192   5.80
+X12 Salesforce image           0.775   0.089    8.71   <0.001   0.697   5.12
+
+Runner-up (best adjusted R2, 6 drivers, adds ['X16']): adjR2=0.7842 BIC=-93.3
+  added X16 Ordering & billing: b=+0.159 p=0.088 std b=+0.124
+
+VIFs in headline model ( >5 would signal a collinearity problem):
+  X6 Product quality          VIF=1.37
+  X7 E-commerce / website     VIF=2.70
+  X9 Complaint resolution     VIF=1.70
+  X11 Product line             VIF=2.03
+  X12 Salesforce image         VIF=2.88
+Worst VIFs if all 13 drivers are forced in: X18=44.0, X11=38.0, X17=33.3
+
+Residuals: sd=0.545 min=-1.40 max=0.91 skew=-0.61
+Breusch-Pagan heteroscedasticity: LM=4.39 df=5 p=0.495
+Max leverage=0.169  max Cook's D=0.088  Cook's D > 4/n: 9 customers
+
+Repeated 5-fold CV (20 repeats, fixed seeds) for fixed candidate sets:
+  size= 1  CV RMSE=0.969 (sd 0.012)  CV MAE=0.770  ['X9']
+  size= 2  CV RMSE=0.786 (sd 0.008)  CV MAE=0.656  ['X11', 'X12']
+  size= 3  CV RMSE=0.620 (sd 0.011)  CV MAE=0.496  ['X6', 'X9', 'X12']
+  size= 4  CV RMSE=0.602 (sd 0.011)  CV MAE=0.487  ['X6', 'X7', 'X9', 'X12']
+  size= 5  CV RMSE=0.583 (sd 0.011)  CV MAE=0.466  ['X6', 'X7', 'X9', 'X11', 'X12']
+  size= 6  CV RMSE=0.582 (sd 0.014)  CV MAE=0.461  ['X6', 'X7', 'X9', 'X11', 'X12', 'X16']
+  size=13  CV RMSE=0.614 (sd 0.021)  CV MAE=0.490  ['X6', 'X7', 'X8', 'X9', 'X10', 'X11', 'X12', 'X13', 'X14', 'X15', 'X16', 'X17', 'X18']
+  (predicting the mean for everyone would give RMSE ~= 1.192, the SD of satisfaction)
+
+Scenario arithmetic (associations, not causal effects):
+  +0.5 pt salesforce image and +0.5 pt complaint resolution together are associated with +0.55 pts of satisfaction, other drivers held fixed.
+  +1 pt X6 Product quality: +0.369 pts satisfaction (current mean 7.81/10)
+  +1 pt X7 E-commerce / website: -0.417 pts satisfaction (current mean 3.67/10)
+  +1 pt X9 Complaint resolution: +0.319 pts satisfaction (current mean 5.44/10)
+  +1 pt X11 Product line: +0.174 pts satisfaction (current mean 5.80/10)
+  +1 pt X12 Salesforce image: +0.775 pts satisfaction (current mean 5.12/10)
+
+Mean driver ratings by satisfaction quartile:
+      X6    X7    X9   X11   X12   X19
+q                                     
+Q1  6.96  3.50  4.50  4.93  4.53  5.40
+Q2  7.30  3.48  5.35  5.59  4.90  6.47
+Q3  8.40  3.82  5.60  6.03  5.25  7.39
+Q4  8.59  3.89  6.35  6.70  5.82  8.45
+
+Figures written:
+  figures/drivers.svg
+  figures/subset-size-vs-fit.svg
+  figures/predicted-vs-actual.svg
+  figures/residual-diagnostics.svg

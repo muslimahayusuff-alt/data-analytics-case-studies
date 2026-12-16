@@ -1,0 +1,4 @@
+model,MAE,RMSE,MAPE_%
+Seasonal naive,57060.76,66191.77,18.55
+Holt-Winters,72801.66,85830.13,22.23
+Seasonal-lag regression,39021.68,44976.44,13.24
